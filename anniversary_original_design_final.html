@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary — Luxury Editorial Celebration</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Inter, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Nepali BS/AD date conversion for the recurring Mangsir 27 countdown -->
+  <script src="https://cdn.jsdelivr.net/npm/nepali-date-converter/dist/nepali-date-converter.umd.js"></script>
+  <!-- Tone.js for gentle synthesized chime fallback audio -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F5F0',
+            creamDark: '#EDE9DF',
+            charcoal: '#1A1A1A',
+            velvet: '#6D0D14',
+            velvetDeep: '#3A0408',
+            gold: '#D4A853',
+            amberWarm: '#D98A2B'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            hand: ['Caveat', 'cursive']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #F7F5F0;
+      --text-charcoal: #1A1A1A;
+      --gold-accent: #D4A853;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-charcoal);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Keep faces visible when photos are cropped */
+    img.object-cover { object-position: center 20%; }
+
+    /* Memory Vault auto-scroll strip */
+    .vault-scroller { overflow-x: auto; scrollbar-width: none; cursor: grab; }
+    .vault-scroller::-webkit-scrollbar { display: none; }
+    .vault-track { display: flex; width: max-content; }
+    .vault-card {
+      flex: none; width: min(70vw, 280px); aspect-ratio: 3 / 4; margin-right: 16px;
+      border-radius: 16px; overflow: hidden; background: #000;
+    }
+    .vault-card img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9C2B2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A89F8D;
+    }
+
+    /* Theatrical Red Velvet Curtain Pleats */
+    .velvet-curtain-left,
+    .velvet-curtain-right {
+      background: repeating-linear-gradient(
+        90deg,
+        #320306 0px,
+        #780e16 18px,
+        #9c1520 32px,
+        #52060c 48px,
+        #260103 64px
+      );
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.85);
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .velvet-curtain-left::after,
+    .velvet-curtain-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 195, 130, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .curtain-open .velvet-curtain-left {
+      transform: translateX(-102%);
+    }
+    .curtain-open .velvet-curtain-right {
+      transform: translateX(102%);
+    }
+
+    /* Shattered Glass / Puzzle Tile Animation */
+    @keyframes tileShatter {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.3);
+        opacity: 0;
+      }
+    }
+    .shatter-tile {
+      animation: tileShatter 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Balloon Float Animation */
+    @keyframes balloonFloat {
+      0% {
+        transform: translateY(110vh) rotate(-6deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-25vh) rotate(8deg);
+        opacity: 0;
+      }
+    }
+    .balloon-item {
+      animation: balloonFloat var(--dur) ease-in-out forwards;
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 25%; }
+      50% { height: 95%; }
+    }
+    .eq-bar {
+      animation: eqPulse 0.8s ease-in-out infinite;
+    }
+
+    /* Polaroid Ribbon Item */
+    .ribbon-card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, z-index 0s;
+      filter: grayscale(100%) contrast(1.08);
+    }
+    .ribbon-card:hover {
+      filter: grayscale(0%) contrast(1.02);
+      transform: scale(1.22) rotate(0deg) !important;
+      z-index: 40;
+    }
+
+    /* Corkboard Draggable Polaroid */
+    .board-polaroid {
+      transition: box-shadow 0.3s ease, transform 0.25s ease;
+      touch-action: none;
+      user-select: none;
+    }
+    .board-polaroid:hover {
+      box-shadow: 0 22px 45px rgba(26, 26, 26, 0.18);
+      z-index: 30;
+    }
+
+    /* 3D Magazine Book Styles */
+    .magazine-perspective {
+      perspective: 2200px;
+    }
+    .magazine-spread {
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+    .page-flip-anim {
+      animation: pageFlipPulse 0.65s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    }
+    @keyframes pageFlipPulse {
+      0% { transform: rotateY(0deg) scale(1); }
+      45% { transform: rotateY(-14deg) scale(0.985); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+
+    /* Spinning Vinyl Effect */
+    .vinyl-spin {
+      animation: spinSlow 9s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Anniversary Envelope & Letter */
+    .env-section { padding: 96px 20px; text-align: center; background: radial-gradient(circle at 50% 30%, #7a1620, #3a0408 70%); color: #F7F5F0; }
+    .env-eyebrow { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #D4A853; }
+    .env-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(32px, 6vw, 52px); font-weight: 700; margin: 8px 0 40px; line-height: 1.15; }
+    .env-title em { color: #D4A853; }
+
+    .envelope { border: 0; padding: 0; background: none; display: block; position: relative; width: min(100%, 460px); aspect-ratio: 3 / 2; margin: 0 auto; perspective: 1000px; cursor: pointer; filter: drop-shadow(0 28px 35px rgba(0,0,0,.45)); transition: transform .3s; }
+    .envelope:hover { transform: translateY(-6px); }
+    .env-back, .env-front, .env-flap { position: absolute; display: block; }
+    .env-back, .env-front { inset: 0; border-radius: 10px; }
+    .env-back { background: #d9c7a3; }
+    .env-front { z-index: 2; background:
+        linear-gradient(to top right, #efe3c8 49.8%, transparent 50%) left bottom / 50% 100% no-repeat,
+        linear-gradient(to top left, #e9dbbd 49.8%, transparent 50%) right bottom / 50% 100% no-repeat; }
+    .env-flap { z-index: 3; top: 0; left: 0; width: 100%; height: 60%; transform-origin: top; background: linear-gradient(#f8f0dc, #e6d5b2); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .7s ease; }
+    .env-seal { position: absolute; z-index: 4; top: 60%; left: 50%; width: 68px; height: 68px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b3202c, #6D0D14); border: 2px solid #D4A853; color: #f3d695; font-size: 28px; transition: opacity .3s; }
+    .env-hint { display: block; margin-top: 28px; font-family: 'Caveat', cursive; font-size: 26px; color: #f6e7c4; }
+    .is-opening .env-flap { transform: rotateX(180deg); z-index: 1; }
+    .is-opening .env-seal { opacity: 0; }
+
+    .letter { display: none; position: relative; max-width: 620px; margin: 0 auto; padding: clamp(28px, 6vw, 56px); text-align: left; color: #2b211c; background: #FFFCF4; border-radius: 6px; box-shadow: 0 30px 70px rgba(0,0,0,.5); animation: letterRise .8s ease both; }
+    .letter::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(212,168,83,.6); pointer-events: none; }
+    .letter-date { text-align: center; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #a8741f; }
+    .letter-heart { text-align: center; color: #9c1520; font-size: 24px; margin: 6px 0 20px; }
+    .letter-greeting { font-family: 'Caveat', cursive; font-size: 34px; font-weight: 700; margin-bottom: 12px; }
+    .letter-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(20px, 3.5vw, 23px); line-height: 1.65; }
+    .letter-love { font-family: 'Caveat', cursive; font-size: 28px; color: #9c1520; text-align: center; margin: 26px 0; }
+    .letter-sign { font-family: 'Caveat', cursive; font-size: 26px; line-height: 1.3; text-align: right; }
+    .letter-close { display: none; margin: 28px auto 0; padding: 10px 22px; border: 1px solid rgba(212,168,83,.6); border-radius: 999px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #f6e7c4; }
+    .is-open .envelope { display: none; }
+    .is-open .letter, .is-open .letter-close { display: block; }
+    @keyframes letterRise { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: none; } }
+
+    /* Floating subtle doodles */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(4deg); }
+    }
+    .float-doodle {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal antialiased selection:bg-amberWarm/30 selection:text-charcoal">
+
+  <!-- Hidden HTML5 Audio Element for User-Selected Music -->
+  <!-- Put your music file beside this HTML and name it hi.mp3. -->
+  <audio id="customAudioPlayer" src="hi.mp3" loop preload="auto"></audio>
+<!-- ===================================================================== -->
+  <!-- SECTION 1: THEATRICAL RED VELVET CURTAIN INTRO & MILESTONE STAGE      -->
+  <!-- ===================================================================== -->
+  <section id="curtainStage" class="relative w-full h-screen min-h-[640px] bg-[#0B090A] text-white overflow-hidden select-none">
+    <!-- Subtle Atmospheric Stage Background Image -->
+    <div id="stageBackdrop"
+      class="absolute inset-0 bg-cover bg-center opacity-35 scale-105 transition-transform duration-1000"
+      style="background-image: url('https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=1800&q=80');">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85"></div>
+
+    <!-- Stage Center Milestone Counter (Revealed after curtains open) -->
+    <div id="stageCenterContent" class="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
+      <p class="uppercase tracking-[0.35em] text-[11px] sm:text-xs text-gold/90 mb-3 font-medium">
+        Anniversary Edition • Mangsir 27
+      </p>
+
+      <!-- Interactive Milestone Years Counter -->
+      <div class="relative flex items-center justify-center my-2">
+        <div id="yearDisplayWrapper" class="relative cursor-pointer group" title="Click to celebrate anniversary milestone!">
+          <span id="milestoneNumber"
+            class="block font-sans font-extrabold text-[110px] sm:text-[165px] md:text-[210px] leading-none tracking-tight text-white drop-shadow-[0_12px_35px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-105">
+            4
+          </span>
+          <!-- Shatter Tiles Overlay Container -->
+          <div id="shatterOverlay" class="pointer-events-none absolute inset-0 overflow-visible"></div>
+        </div>
+      </div>
+
+      <p id="stageHintText" class="text-xs sm:text-sm text-white/75 tracking-wide max-w-md mt-2">
+        Tap <span class="text-gold font-semibold" id="hintYearLabel">2</span> to celebrate <span class="text-gold font-semibold target-year-next">3</span> years together ✨
+      </p>
+
+      <!-- Celebration Banner (Appears after clicking number) -->
+      <div id="stageCelebrationText" class="hidden mt-4 animate-fade-in">
+        <h2 class="font-serif italic text-3xl sm:text-5xl text-gold drop-shadow">
+          Happy <span class="target-year-next">5</span>th Anniversary, <span class="target-name">Dallu</span>!
+        </h2>
+        <a href="#heroSection"
+          class="inline-flex items-center gap-2 mt-6 px-6 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-xs uppercase tracking-[0.2em] text-white transition">
+          <span>Scroll Down Into Our Story</span>
+          <i class="fa-solid fa-arrow-down animate-bounce"></i>
+        </a>
+      </div>
+
+      <!-- Floating Music Player Pill (Custom Audio + Synthesized Fallback) -->
+      <div class="mt-8 sm:mt-10 w-full max-w-xs sm:max-w-sm bg-white/10 backdrop-blur-xl border border-white/15 rounded-2xl p-3 flex items-center gap-3 shadow-2xl">
+        <img id="songCoverImg"
+          src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=200&q=80"
+          alt="Album Art"
+          class="w-11 h-11 rounded-xl object-cover flex-shrink-0" />
+        <div class="text-left flex-1 min-w-0">
+          <p id="songTitleDisplay" class="text-xs sm:text-sm font-semibold text-white truncate">Our Anniversary Song</p>
+          <p id="songArtistDisplay" class="text-[11px] text-white/65 truncate">Mangsir 27 • Our special song</p>
+        </div>
+        <!-- Animated EQ bars -->
+        <div id="eqVisualizer" class="hidden items-end gap-0.5 h-4 px-1">
+          <span class="w-0.5 bg-gold rounded-full eq-bar" style="animation-delay: 0s"></span>
+          <span class="w-0.5 bg-gold rounded-full eq-bar" style="animation-delay: 0.2s"></span>
+          <span class="w-0.5 bg-gold rounded-full eq-bar" style="animation-delay: 0.4s"></span>
+        </div>
+        <button id="musicToggleBtn"
+          class="w-9 h-9 rounded-full bg-white text-charcoal flex items-center justify-center hover:scale-105 transition flex-shrink-0"
+          aria-label="Play or Pause Anniversary Music">
+          <i id="musicPlayIcon" class="fa-solid fa-play text-xs ml-0.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Balloon Confetti Layer -->
+    <div id="balloonLayer" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"></div>
+
+    <!-- RED VELVET CURTAIN OVERLAY (Covers stage initially) -->
+    <div id="curtainOverlay" class="absolute inset-0 z-30 flex">
+      <!-- Left Velvet Curtain -->
+      <div class="velvet-curtain-left relative w-1/2 h-full border-r border-gold/25"></div>
+      <!-- Right Velvet Curtain -->
+      <div class="velvet-curtain-right relative w-1/2 h-full border-l border-gold/25"></div>
+
+      <!-- Center Curtain Countdown Card -->
+      <div id="curtainCenterUI"
+        class="absolute inset-0 flex flex-col items-center justify-center px-4 text-center transition-opacity duration-700">
+        <div class="mb-4 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-black/45 border border-gold/40 text-gold text-[11px] uppercase tracking-[0.28em]">
+          <i class="fa-solid fa-heart"></i>
+          <span>Mangsir 27 Countdown</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] tracking-tight">
+          <span class="target-name">Dallu</span>'s Anniversary
+        </h1>
+        <p id="countdownSubLabel" class="mt-2 text-xs sm:text-sm text-amber-100/85 font-editorial italic text-lg sm:text-xl">
+          Counting down every second to Mangsir 27
+        </p>
+
+        <!-- Live Countdown Digits -->
+        <div class="mt-7 grid grid-cols-4 gap-3 sm:gap-6 bg-black/45 backdrop-blur-md border border-gold/30 rounded-2xl px-5 py-4 sm:px-8 sm:py-5 shadow-2xl">
+          <div>
+            <div id="cdDays" class="font-sans font-bold text-2xl sm:text-5xl text-white tabular-nums">000</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold/80 mt-1">Days</div>
+          </div>
+          <div>
+            <div id="cdHours" class="font-sans font-bold text-2xl sm:text-5xl text-white tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold/80 mt-1">Hours</div>
+          </div>
+          <div>
+            <div id="cdMins" class="font-sans font-bold text-2xl sm:text-5xl text-white tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold/80 mt-1">Mins</div>
+          </div>
+          <div>
+            <div id="cdSecs" class="font-sans font-bold text-2xl sm:text-5xl text-white tabular-nums">00</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold/80 mt-1">Secs</div>
+          </div>
+        </div>
+
+        <!-- Open Curtains Trigger Button -->
+        <button id="openCurtainsBtn"
+          class="mt-8 group relative inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-300 via-gold to-amber-400 text-charcoal font-semibold text-xs sm:text-sm uppercase tracking-[0.2em] shadow-[0_10px_35px_rgba(212,168,83,0.45)] hover:scale-105 active:scale-95 transition">
+          <span>Open Curtains</span>
+          <i class="fa-solid fa-chevron-right transition-transform group-hover:translate-x-1"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: HERO SECTION WITH CURVED S-RIBBON PHOTO GALLERY            -->
+  <!-- ===================================================================== -->
+  <section id="heroSection" class="relative py-20 sm:py-28 px-6 sm:px-12 max-w-7xl mx-auto overflow-hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Editorial Typography -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-charcoal/60 font-medium">
+          <span class="w-8 h-[1px] bg-charcoal/40"></span>
+          <span>Mangsir 27 • Anniversary Issue</span>
+        </div>
+
+        <h2 class="font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.03] tracking-tight text-charcoal">
+          Happy<br />
+          Anniversary<br />
+          <span class="target-name text-amberWarm italic font-semibold">Dallu</span>
+        </h2>
+
+        <p id="heroSubtext" class="text-sm sm:text-base text-charcoal/75 leading-relaxed max-w-md">
+          Celebrating every laugh, every quiet moment, and every mile we have walked together since Mangsir 27. Here is to us, our story, and every tomorrow ahead.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center gap-3 text-xs text-charcoal/60">
+          <span class="inline-flex items-center gap-1.5 bg-creamDark px-3.5 py-2 rounded-full">
+            <i class="fa-solid fa-film text-amberWarm"></i>
+            43 Memories Photo Archive
+          </span>
+        </div>
+      </div>
+
+      <!-- Right Sweeping S-Curve Polaroid Ribbon Gallery -->
+      <div class="lg:col-span-7 relative min-h-[380px] sm:min-h-[460px] flex items-center justify-center">
+        <svg viewBox="0 0 600 420" class="w-full h-auto overflow-visible">
+          <path d="M 20 340 C 140 340, 210 110, 340 110 C 460 110, 490 250, 360 270 C 240 285, 250 60, 430 55 C 520 52, 565 130, 585 210"
+            fill="none" stroke="#D8D1C3" stroke-width="2" stroke-dasharray="6 6" />
+        </svg>
+        <div id="ribbonGalleryContainer" class="absolute inset-0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: INTERACTIVE POLAROID MOODBOARD & LOVE NOTE MODAL           -->
+  <!-- ===================================================================== -->
+  <section id="moodboardSection" class="relative py-20 sm:py-28 px-4 sm:px-10 bg-creamDark/60 border-y border-charcoal/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.28em] text-charcoal/55 mb-2">Captured Together</p>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">
+          A Wall of <span class="italic text-amberWarm">Our Moments</span>
+        </h3>
+        <p class="text-xs sm:text-sm text-charcoal/70 mt-3">
+          Drag the Polaroids around or tap any card &amp; heart pin to read an anniversary note.
+        </p>
+      </div>
+
+      <div id="polaroidBoard"
+        class="relative w-full min-h-[680px] sm:min-h-[620px] rounded-3xl bg-[#EFECE4] border border-charcoal/10 shadow-inner p-6 overflow-hidden">
+        <div class="absolute inset-0 opacity-30 pointer-events-none"
+          style="background-image: radial-gradient(#b5ad9e 1px, transparent 1px); background-size: 22px 22px;">
+        </div>
+        <div id="polaroidCardsWrapper" class="relative w-full h-full min-h-[620px]"></div>
+      </div>
+    </div>
+
+    <!-- Love Note Glassmorphic Modal -->
+    <div id="loveNoteModal"
+      class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/55 backdrop-blur-sm p-4">
+      <div class="relative w-full max-w-md rounded-3xl bg-[#1E1C1A]/95 text-cream border border-white/15 p-7 sm:p-8 shadow-2xl transform transition-all">
+        <div class="flex items-center justify-between mb-4">
+          <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gold">
+            <i class="fa-solid fa-heart text-rose-400"></i>
+            <span id="modalCardTag">Anniversary Note</span>
+          </span>
+          <button id="closeLoveModalBtn"
+            class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white/80 transition">
+            Close
+          </button>
+        </div>
+
+        <p id="modalLoveMessage" class="font-editorial italic text-xl sm:text-2xl leading-relaxed text-white/95">
+          "Every Mangsir 27 reminds me how lucky I am to call you mine ❤️"
+        </p>
+
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/50">
+          <span>Forever yours</span>
+          <span><span class="target-name">Dallu</span> Anniversary</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: INTERACTIVE 3D FLIPBOOK "VOUGUE" ANNIVERSARY MAGAZINE      -->
+  <!-- ===================================================================== -->
+  <section id="magazineSection" class="py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <p class="text-xs uppercase tracking-[0.3em] text-charcoal/55 mb-2">Collector's Edition</p>
+      <h3 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">
+        The Anniversary <span class="italic text-amberWarm">Magazine</span>
+      </h3>
+    </div>
+
+    <div class="magazine-perspective mx-auto max-w-4xl">
+      <div id="magazineBook"
+        class="magazine-spread relative bg-white rounded-2xl shadow-[0_25px_70px_rgba(26,26,26,0.16)] border border-charcoal/10 overflow-hidden min-h-[480px] sm:min-h-[540px] grid grid-cols-1 md:grid-cols-2">
+        <div class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 bg-gradient-to-r from-transparent via-black/10 to-transparent z-20"></div>
+        <div id="magLeftPage" class="p-6 sm:p-10 flex flex-col justify-between bg-[#FAF8F3] border-b md:border-b-0 md:border-r border-charcoal/10"></div>
+        <div id="magRightPage" class="p-6 sm:p-10 flex flex-col justify-between bg-white"></div>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <button id="magPrevBtn"
+          class="px-4 py-2 rounded-full bg-white border border-charcoal/15 text-xs font-semibold tracking-wider uppercase hover:bg-charcoal hover:text-white transition">
+          <i class="fa-solid fa-arrow-left mr-1.5"></i> Prev
+        </button>
+
+        <div class="px-4 py-2 rounded-full bg-creamDark text-xs font-semibold tracking-widest text-charcoal">
+          <span id="magPageIndicator">1 - 2 / 14</span>
+        </div>
+
+        <button id="magNextBtn"
+          class="px-4 py-2 rounded-full bg-white border border-charcoal/15 text-xs font-semibold tracking-wider uppercase hover:bg-charcoal hover:text-white transition">
+          Next <i class="fa-solid fa-arrow-right ml-1.5"></i>
+        </button>
+
+        <button id="magAutoPlayBtn"
+          class="px-4 py-2 rounded-full bg-amberWarm/15 text-amberWarm border border-amberWarm/30 text-xs font-semibold tracking-wider uppercase hover:bg-amberWarm hover:text-white transition">
+          <i id="magAutoIcon" class="fa-solid fa-play mr-1.5"></i> <span id="magAutoLabel">Auto Flip</span>
+        </button>
+
+        <button id="magShareBtn"
+          class="px-4 py-2 rounded-full bg-charcoal text-cream text-xs font-semibold tracking-wider uppercase hover:bg-charcoal/85 transition">
+          <i class="fa-solid fa-share-nodes mr-1.5 text-gold"></i> Share
+        </button>
+      </div>
+      <p id="shareToast" class="text-center text-xs text-emerald-700 font-medium mt-2 opacity-0 transition-opacity">
+        Link copied to clipboard! Ready to send for Mangsir 27 ✨
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: 43-ITEM ANNIVERSARY ARCHIVE (PHOTOS)              -->
+  <!-- ===================================================================== -->
+  <section id="mosaicSection" class="py-20 sm:py-28 px-4 sm:px-10 bg-charcoal text-cream overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-[0.28em] text-gold/80 mb-2">43 Photos</p>
+          <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">
+            Our <span class="italic text-gold">43-Memory</span> Vault
+          </h3>
+        </div>
+
+      </div>
+
+      <!-- Auto-scrolling photo strip: swipe or drag to move it yourself -->
+      <div id="vaultScroller" class="vault-scroller">
+        <div id="vaultTrack" class="vault-track"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: INTERACTIVE IMAGE REVEAL SCRATCH / BRUSH CANVAS            -->
+  <!-- ===================================================================== -->
+  <section id="brushRevealSection" class="relative py-24 sm:py-32 px-6 overflow-hidden select-none bg-[#F7F5F0]">
+    <div class="max-w-4xl mx-auto text-center relative z-10 pointer-events-none">
+      <p class="font-editorial italic text-xl sm:text-2xl text-amberWarm mb-2">
+        Every year with you is a gift
+      </p>
+      <h3 class="font-serif text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-charcoal">
+        Happy Anniversary
+      </h3>
+      <p class="mt-5 text-sm sm:text-base text-charcoal/70 max-w-xl mx-auto leading-relaxed">
+        From Mangsir 27 until forever, thank you for filling my life with warmth, grace, and love.
+      </p>
+      <div class="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal/5 text-[11px] uppercase tracking-widest text-charcoal/60">
+        <i class="fa-solid fa-paintbrush text-amberWarm"></i>
+        <span>Move cursor or drag finger across canvas to paint &amp; reveal</span>
+      </div>
+    </div>
+
+    <canvas id="revealBrushCanvas" class="absolute inset-0 w-full h-full z-20 cursor-crosshair"></canvas>
+
+    <div class="relative z-30 mt-10 text-center">
+      <button id="resetBrushBtn"
+        class="px-4 py-1.5 rounded-full bg-white/90 border border-charcoal/15 text-[11px] uppercase tracking-wider text-charcoal/70 hover:text-charcoal shadow-sm transition">
+        Clear Brush Strokes
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: INTERACTIVE ANNIVERSARY ENVELOPE        -->
+  <!-- ===================================================================== -->
+  <section id="envelopeSection" class="env-section">
+    <p class="env-eyebrow">Sealed For Mangsir 27</p>
+    <h3 class="env-title">A Letter <em>For You</em></h3>
+
+    <div id="envelopeStage">
+      <button id="anniversaryEnvelope" type="button" class="envelope" aria-label="Open your anniversary letter">
+        <span class="env-back"></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal">♥</span>
+      </button>
+
+      <article class="letter">
+        <p class="letter-date">Mangsir 27</p>
+        <p class="letter-heart">♥</p>
+        <p class="letter-greeting">My Dearest <span class="target-name">Dallu</span>,</p>
+        <p id="envelopeLetterBody" class="letter-body">Happy 5th Anniversary! Every Mangsir 27 reminds me how much warmth, joy and meaning you bring into my life. Thank you for being my partner, my support and my greatest blessing. Here's to another year of love, trust and togetherness, and to many more beautiful memories and wonderful years together.</p>
+        <p class="letter-love">Ma tapai lai dherai maya garxu, <span style="white-space:nowrap"><span class="target-name">Dallu</span>&nbsp;❤️❤️</span></p>
+        <p class="letter-sign">Forever and always yours,<br />Maya ❤️</p>
+      </article>
+
+      <span id="envelopeHint" class="env-hint">For <span class="target-name">Dallu</span> • tap to open</span>
+      <button id="toggleEnvelopeBtn" type="button" class="letter-close">Close Letter</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 8: INTERACTIVE IPHONE CHAT SIMULATION                         -->
+  <!-- ===================================================================== -->
+  <section id="chatSection"
+    class="relative py-24 sm:py-32 px-4 sm:px-8 overflow-hidden"
+    style="background: linear-gradient(135deg, #F5D5C8 0%, #EFECE6 48%, #CBE0F5 100%);">
+    <div class="max-w-5xl mx-auto flex flex-col items-center">
+      <div class="text-center mb-10">
+        <p class="text-xs uppercase tracking-[0.28em] text-charcoal/60 mb-2">Mangsir 27 Note</p>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal">
+          A Message For <span class="italic text-velvet target-name">Dallu</span>
+        </h3>
+      </div>
+
+      <!-- Realistic iPhone Mockup Frame -->
+      <div class="relative w-[320px] sm:w-[360px] h-[660px] rounded-[50px] bg-[#141414] p-3 shadow-[0_35px_90px_rgba(20,20,20,0.35)] border-[3px] border-neutral-700">
+        <div class="absolute top-5 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-30 flex items-center justify-end px-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-950 border border-indigo-400/30"></span>
+        </div>
+
+        <div class="relative w-full h-full rounded-[40px] bg-[#0F0F12] text-white flex flex-col overflow-hidden">
+          <div class="pt-3 px-6 flex items-center justify-between text-[11px] font-semibold text-white/85">
+            <span>12:00</span>
+            <div class="flex items-center gap-1.5">
+              <i class="fa-solid fa-signal text-[10px]"></i>
+              <i class="fa-solid fa-wifi text-[10px]"></i>
+              <i class="fa-solid fa-battery-full text-xs"></i>
+            </div>
+          </div>
+
+          <div class="mt-3 pb-3 px-4 border-b border-white/10 flex flex-col items-center bg-white/[0.03] backdrop-blur-md">
+            <div class="relative">
+              <img id="chatAvatarImg"
+                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=200&q=80"
+                alt="Contact"
+                class="w-12 h-12 rounded-full object-cover border border-gold/50" />
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0F0F12]"></span>
+            </div>
+            <p class="mt-1.5 text-sm font-semibold text-white flex items-center gap-1">
+              <span class="target-name">Dallu</span> <span>❤️</span>
+            </p>
+            <p class="text-[10px] text-white/50">iMessage • Mangsir 27</p>
+          </div>
+
+          <div id="chatMessagesContainer" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs sm:text-[13px]">
+            <div class="text-center text-[10px] text-white/40 my-1">Mangsir 27</div>
+            <div class="flex items-end gap-2">
+              <div class="max-w-[80%] rounded-2xl rounded-bl-sm bg-white/12 text-white/95 px-3.5 py-2.5 leading-relaxed">
+                Happy Anniversary to the one who makes every single day feel like home! ✨🥂
+              </div>
+            </div>
+            <div class="flex items-end gap-2">
+              <div class="max-w-[80%] rounded-2xl rounded-bl-sm bg-white/12 text-white/95 px-3.5 py-2.5 leading-relaxed">
+                Tap a quick reply below or write back to me 💌
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar border-t border-white/5 bg-black/40">
+            <button type="button" data-reply="Happy anniversary!! 🥂"
+              class="quick-reply-btn whitespace-nowrap px-3 py-1.5 rounded-full bg-amberWarm/20 border border-amberWarm/40 text-amber-200 text-[11px] hover:bg-amberWarm/35 transition">
+              Happy anniversary!! 🥂
+            </button>
+            <button type="button" data-reply="Open the envelope 💌"
+              class="quick-reply-btn whitespace-nowrap px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/90 text-[11px] hover:bg-white/20 transition">
+              Open the envelope 💌
+            </button>
+            <button type="button" data-reply="I love you ❤️"
+              class="quick-reply-btn whitespace-nowrap px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[11px] hover:bg-rose-500/35 transition">
+              I love you ❤️
+            </button>
+          </div>
+
+          <form id="chatForm" class="p-3 bg-black/70 border-t border-white/10 flex items-center gap-2">
+            <input id="chatInput" type="text" placeholder="iMessage..."
+              class="flex-1 bg-white/10 border border-white/15 rounded-full px-3.5 py-2 text-xs text-white placeholder-white/40 focus:outline-none focus:border-gold" />
+            <button type="submit"
+              class="w-8 h-8 rounded-full bg-gradient-to-tr from-amberWarm to-gold text-charcoal flex items-center justify-center hover:scale-105 transition flex-shrink-0">
+              <i class="fa-solid fa-arrow-up text-xs"></i>
+            </button>
+          </form>
+
+          <div class="pb-2 pt-1 bg-black/70 flex justify-center">
+            <div class="w-28 h-1 rounded-full bg-white/30"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-10 text-[11px] uppercase tracking-[0.3em] text-charcoal/65 font-semibold">
+        FOR <span class="target-name">Dallu</span> • MANGSIR 27 ANNIVERSARY
+      </p>
+    </div>
+  </section>
+<!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    const BASE_PHOTOS = [
+      'images/k.jpeg',
+      'images/m.jpeg',
+      'images/a.jpeg',
+      'images/a7.jpeg',
+      'images/a10.jpeg',
+      'images/10.jpeg',
+      'images/5.jpeg',
+      'images/h.jpeg',
+      'images/z.jpeg',
+      'images/x.jpeg',
+      'images/b.jpeg',
+      'images/l.jpeg',
+      'images/c.jpeg',
+      'images/n.jpeg',
+      'images/o.jpeg',
+      'images/p.jpeg',
+      'images/q.jpeg',
+      'images/r.jpeg',
+      'images/s.jpeg',
+      'images/t.jpeg',
+      'images/u.jpeg',
+      'images/v.jpeg',
+      'images/w.jpeg',
+      'images/y.jpeg',
+      'images/3.jpeg',
+      'images/4.jpeg',
+      'images/6.jpeg',
+      'images/7.jpeg',
+      'images/8.jpeg',
+      'images/9.jpeg',
+      'images/a1.jpeg',
+      'images/a2.jpeg',
+      'images/a3.jpeg',
+      'images/a4.jpeg',
+      'images/a5.jpeg',
+      'images/a6.jpeg',
+      'images/a8.jpeg',
+      'images/a9.jpeg',
+      'images/d.jpeg',
+      'images/e.jpeg',
+      'images/f.jpeg',
+      'images/g.jpeg',
+      'images/j.jpeg'
+    ];
+
+    // Photos for the ribbon, polaroid board, magazine, etc.
+    // Keep them inside an 'images' folder beside this HTML file.
+    function buildDefaultMedia() {
+      return BASE_PHOTOS.map((url, index) => ({
+        id: index + 1,
+        type: 'image',
+        url,
+        poster: url,
+        caption: `Memory #${String(index + 1).padStart(2, '0')}`
+      }));
+    }
+
+    // VAULT SECTION ONLY: same file names as the 'images' folder
+    // (a-z without i, 3-10, a1-a10). 43 photos.
+    const VAULT_FILES = [
+      ...'abcdefghjklmnopqrstuvwxyz'.split('').map((n) => `${n}.jpeg`),
+      ...Array.from({ length: 8 }, (_, i) => `${i + 3}.jpeg`),
+      ...Array.from({ length: 10 }, (_, i) => `a${i + 1}.jpeg`)
+    ];
+
+    const vaultMedia = VAULT_FILES.map((file, index) => {
+      const isVideo = file.endsWith('.mp4');
+      return {
+        id: index + 1,
+        type: isVideo ? 'video' : 'image',
+        url: `images/${file}`,
+        poster: isVideo ? '' : `images/${file}`,
+        caption: `Memory #${String(index + 1).padStart(2, '0')}`
+      };
+    });
+
+    const appState = {
+      name: 'Dallu',
+      yearsFrom: 4,
+      yearsTo: 5,
+      hasCelebrated: false,
+      isPlayingMusic: false,
+      customAudioSrc: 'hi.mp3',
+      magSpreadIndex: 0,
+      magAutoTimer: null,
+      media: buildDefaultMedia()
+    };
+
+    // Restore embedded data when this page was exported with "Save HTML".
+    if (window.__ANNIVERSARY_EXPORT__) {
+      const saved = window.__ANNIVERSARY_EXPORT__;
+      if (Array.isArray(saved.media) && saved.media.length) appState.media = saved.media;
+      if (saved.name) appState.name = saved.name;
+      if (Number.isFinite(saved.yearsFrom)) appState.yearsFrom = saved.yearsFrom;
+      if (Number.isFinite(saved.yearsTo)) appState.yearsTo = saved.yearsTo;
+      if (saved.customAudioSrc) appState.customAudioSrc = saved.customAudioSrc;
+    }
+
+    const polaroidMetadata = [
+      { caption: 'Mangsir 27 ✨', note: "Where our story began and every favorite memory took root.", x: '6%', y: '6%', rot: '-7deg' },
+      { caption: 'My Favorite ❤️', note: "Through every season and every mood, you are still my favorite view.", x: '37%', y: '4%', rot: '4deg' },
+      { caption: 'Always Us 🫶', note: "Side by side, laughing at the little things that nobody else notices.", x: '68%', y: '8%', rot: '-5deg' },
+      { caption: 'Forever Mine 💕', note: "Every Mangsir 27 reminds me how lucky I am to call you mine ❤️", x: '10%', y: '52%', rot: '6deg' },
+      { caption: 'Golden Days 🌸', note: "Even ordinary afternoons feel like golden hour when I am with you.", x: '39%', y: '50%', rot: '-4deg' },
+      { caption: 'Next Chapter 🥂', note: "Here is to every dream, trip, and anniversary still waiting ahead.", x: '67%', y: '53%', rot: '7deg' }
+    ];
+
+    // Helper: get an image URL for slots that require a static image (like brush reveal canvas)
+    function getImageUrlAt(index) {
+      const item = appState.media[index % appState.media.length];
+      return item.type === 'image' ? item.url : item.poster;
+    }
+
+    // =========================================================================
+    // AUDIO PLAYBACK (USER-SUPPLIED ANNIVERSARY MUSIC)
+    // =========================================================================
+    let musicLoop = null;
+    let synth = null;
+
+    function syncMusicUI() {
+      const audioEl = document.getElementById('customAudioPlayer');
+      const eq = document.getElementById('eqVisualizer');
+      appState.isPlayingMusic = !audioEl.paused;
+      document.getElementById('musicPlayIcon').className =
+        appState.isPlayingMusic ? 'fa-solid fa-pause text-xs' : 'fa-solid fa-play text-xs ml-0.5';
+      eq.classList.toggle('hidden', !appState.isPlayingMusic);
+      eq.classList.toggle('flex', appState.isPlayingMusic);
+    }
+
+    function playCelebrationAudio() {
+      document.getElementById('customAudioPlayer').play()
+        .catch((err) => console.warn('Audio playback notice:', err));
+    }
+
+    function toggleCelebrationAudio() {
+      const audioEl = document.getElementById('customAudioPlayer');
+      if (audioEl.paused) playCelebrationAudio();
+      else audioEl.pause();
+    }
+
+    function playChime() {
+      try {
+        if (Tone.context.state === 'running' && synth) {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5', 'B5'], '4n');
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // RECURRING COUNTDOWN TO MANGSIR 27 (BIKRAM SAMBAT)
+    // =========================================================================
+    // Mangsir is month index 7 in nepali-date-converter (months are zero-based).
+    // The library converts Mangsir 27 for the current BS year to its exact AD date.
+    function getNextMangsir27Target() {
+      const now = new Date();
+
+      if (typeof NepaliDate !== 'undefined') {
+        const currentNepaliDate = new NepaliDate(now);
+        let targetYear = currentNepaliDate.getYear();
+        let targetDate = new NepaliDate(targetYear, 7, 27).toJsDate();
+
+        if (targetDate.getTime() <= now.getTime()) {
+          targetYear += 1;
+          targetDate = new NepaliDate(targetYear, 7, 27).toJsDate();
+        }
+
+        return {
+          date: targetDate,
+          label: `Mangsir 27, ${targetYear} BS`
+        };
+      }
+
+      // Fallback for the current BS year if the converter CDN is unavailable.
+      // 27 Mangsir 2083 BS = 13 December 2026 AD.
+      const fallback = new Date(2026, 11, 13, 0, 0, 0);
+      if (now < fallback) {
+        return { date: fallback, label: 'Mangsir 27, 2083 BS (13 Dec 2026)' };
+      }
+      return {
+        date: new Date(2027, 11, 13, 0, 0, 0),
+        label: 'Mangsir 27, 2084 BS (date based on calendar fallback)'
+      };
+    }
+
+    function updateMangsir27Countdown() {
+      const { date: targetDate, label } = getNextMangsir27Target();
+      const diffMs = Math.max(0, targetDate.getTime() - Date.now());
+      const totalSecs = Math.floor(diffMs / 1000);
+
+      const d = Math.floor(totalSecs / 86400);
+      const h = Math.floor((totalSecs % 86400) / 3600);
+      const m = Math.floor((totalSecs % 3600) / 60);
+      const s = totalSecs % 60;
+
+      document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+      document.getElementById('countdownSubLabel').textContent = `Counting down to Mangsir 27 • ${label}`;
+    }
+
+    function startLiveCountdown() {
+      updateMangsir27Countdown();
+      setInterval(updateMangsir27Countdown, 1000);
+    }
+
+    function openCurtains() {
+      const overlay = document.getElementById('curtainOverlay');
+      const centerUI = document.getElementById('curtainCenterUI');
+      centerUI.style.opacity = '0';
+      playCelebrationAudio(); // must run directly inside the click
+      setTimeout(() => {
+        overlay.classList.add('curtain-open');
+        overlay.style.pointerEvents = 'none';
+      }, 280);
+    }
+
+    function replayCurtains() {
+      const overlay = document.getElementById('curtainOverlay');
+      const centerUI = document.getElementById('curtainCenterUI');
+      overlay.style.pointerEvents = 'auto';
+      overlay.classList.remove('curtain-open');
+      setTimeout(() => {
+        centerUI.style.opacity = '1';
+      }, 800);
+      appState.hasCelebrated = false;
+      document.getElementById('milestoneNumber').textContent = appState.yearsFrom;
+      document.getElementById('stageCelebrationText').classList.add('hidden');
+      document.getElementById('stageHintText').classList.remove('hidden');
+    }
+
+    function triggerMilestoneShatter() {
+      if (appState.hasCelebrated) return;
+      appState.hasCelebrated = true;
+      playChime();
+
+      const numEl = document.getElementById('milestoneNumber');
+      const shatterBox = document.getElementById('shatterOverlay');
+      shatterBox.innerHTML = '';
+
+      const colors = ['#D4A853', '#F59E0B', '#FFFFFF', '#FDE68A', '#FB7185'];
+      for (let i = 0; i < 24; i++) {
+        const tile = document.createElement('span');
+        const tx = (Math.random() - 0.5) * 380 + 'px';
+        const ty = (Math.random() - 0.5) * 320 + 'px';
+        const rot = (Math.random() - 0.5) * 180 + 'deg';
+        tile.className = 'shatter-tile absolute rounded-sm shadow-lg';
+        tile.style.width = 16 + Math.random() * 20 + 'px';
+        tile.style.height = 16 + Math.random() * 20 + 'px';
+        tile.style.left = 20 + Math.random() * 60 + '%';
+        tile.style.top = 20 + Math.random() * 60 + '%';
+        tile.style.backgroundColor = colors[i % colors.length];
+        tile.style.setProperty('--tx', tx);
+        tile.style.setProperty('--ty', ty);
+        tile.style.setProperty('--rot', rot);
+        shatterBox.appendChild(tile);
+      }
+
+      numEl.style.transform = 'scale(0.82)';
+      setTimeout(() => {
+        numEl.textContent = appState.yearsTo;
+        numEl.style.transform = 'scale(1.06)';
+        setTimeout(() => (numEl.style.transform = 'scale(1)'), 250);
+      }, 220);
+
+      document.getElementById('stageHintText').classList.add('hidden');
+      document.getElementById('stageCelebrationText').classList.remove('hidden');
+      launchBalloons();
+    }
+
+    function launchBalloons() {
+      const layer = document.getElementById('balloonLayer');
+      layer.innerHTML = '';
+      const palette = ['#F43F5E', '#F59E0B', '#3B82F6', '#10B981', '#A855F7', '#FBBF24'];
+
+      for (let i = 0; i < 18; i++) {
+        const b = document.createElement('div');
+        const color = palette[i % palette.length];
+        const left = 5 + Math.random() * 90;
+        const dur = 4.5 + Math.random() * 3.5;
+        const delay = Math.random() * 1.1;
+
+        b.className = 'balloon-item absolute bottom-0 flex flex-col items-center';
+        b.style.left = left + '%';
+        b.style.setProperty('--dur', dur + 's');
+        b.style.animationDelay = delay + 's';
+        b.innerHTML = `
+          <div class="w-11 h-14 sm:w-14 sm:h-16 rounded-full shadow-lg relative" style="background: radial-gradient(circle at 30% 30%, #ffffff88, ${color});"></div>
+          <div class="w-[1px] h-14 bg-white/50"></div>
+        `;
+        layer.appendChild(b);
+      }
+    }
+
+    // =========================================================================
+    // S-CURVE RIBBON GALLERY
+    // =========================================================================
+    function renderRibbonGallery() {
+      const container = document.getElementById('ribbonGalleryContainer');
+      container.innerHTML = '';
+
+      const points = [
+        { x: 4, y: 72, r: -14 },
+        { x: 16, y: 58, r: -8 },
+        { x: 28, y: 36, r: -3 },
+        { x: 41, y: 20, r: 5 },
+        { x: 54, y: 24, r: 12 },
+        { x: 58, y: 46, r: 6 },
+        { x: 44, y: 56, r: -10 },
+        { x: 48, y: 14, r: -4 },
+        { x: 66, y: 8, r: 4 },
+        { x: 82, y: 18, r: 11 },
+        { x: 86, y: 42, r: 16 }
+      ];
+
+      points.forEach((pt, idx) => {
+        const mediaItem = appState.media[idx % appState.media.length];
+        const imgSrc = mediaItem.type === 'image' ? mediaItem.url : mediaItem.poster;
+        const card = document.createElement('div');
+        card.className = 'ribbon-card absolute w-16 sm:w-24 bg-white p-1.5 pb-4 rounded-md shadow-md border border-charcoal/10 cursor-pointer';
+        card.style.left = pt.x + '%';
+        card.style.top = pt.y + '%';
+        card.style.transform = `rotate(${pt.r}deg)`;
+        card.innerHTML = `
+          <img src="${imgSrc}" alt="Memory ${idx + 1}" class="w-full h-14 sm:h-20 object-cover rounded-xs" />
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // POLAROID MOODBOARD + DRAG + LOVE MODAL
+    // =========================================================================
+    function renderPolaroidBoard() {
+      const wrapper = document.getElementById('polaroidCardsWrapper');
+      wrapper.innerHTML = '';
+
+      polaroidMetadata.forEach((item, idx) => {
+        const mediaItem = appState.media[idx % appState.media.length];
+        const imgSrc = mediaItem.type === 'image' ? mediaItem.url : mediaItem.poster;
+
+        const card = document.createElement('div');
+        card.className = 'board-polaroid absolute w-40 sm:w-52 bg-white p-2.5 pb-4 rounded-xl shadow-lg border border-charcoal/10 cursor-grab active:cursor-grabbing';
+        card.style.left = item.x;
+        card.style.top = item.y;
+        card.style.transform = `rotate(${item.rot})`;
+
+        card.innerHTML = `
+          <button type="button" aria-label="Open anniversary note"
+            class="pin-trigger absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-rose-600 text-white shadow-md flex items-center justify-center hover:scale-125 transition z-10">
+            <i class="fa-solid fa-heart text-xs"></i>
+          </button>
+          <div class="overflow-hidden rounded-lg">
+            <img src="${imgSrc}" alt="${item.caption}" class="w-full h-36 sm:h-44 object-cover pointer-events-none" />
+          </div>
+          <div class="mt-2.5 flex items-center justify-between px-1">
+            <span class="font-hand text-lg sm:text-xl font-bold text-charcoal">${item.caption}</span>
+            <span class="text-[11px] text-amberWarm">♥</span>
+          </div>
+        `;
+
+        let startX = 0, startY = 0, origLeft = 0, origTop = 0, dragging = false, moved = false;
+
+        const onPointerDown = (e) => {
+          dragging = true;
+          moved = false;
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          startX = clientX;
+          startY = clientY;
+          origLeft = card.offsetLeft;
+          origTop = card.offsetTop;
+          card.style.zIndex = 35;
+        };
+
+        const onPointerMove = (e) => {
+          if (!dragging) return;
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          const dx = clientX - startX;
+          const dy = clientY - startY;
+          if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+          card.style.left = origLeft + dx + 'px';
+          card.style.top = origTop + dy + 'px';
+        };
+
+        const onPointerUp = () => {
+          if (!dragging) return;
+          dragging = false;
+          card.style.zIndex = 10;
+          if (!moved) {
+            openLoveModal(item.caption, item.note);
+          }
+        };
+
+        card.addEventListener('mousedown', onPointerDown);
+        window.addEventListener('mousemove', onPointerMove);
+        window.addEventListener('mouseup', onPointerUp);
+
+        card.addEventListener('touchstart', onPointerDown, { passive: true });
+        window.addEventListener('touchmove', onPointerMove, { passive: true });
+        window.addEventListener('touchend', onPointerUp);
+
+        wrapper.appendChild(card);
+      });
+    }
+
+    function openLoveModal(tag, message) {
+      document.getElementById('modalCardTag').textContent = tag;
+      document.getElementById('modalLoveMessage').textContent = `"${message}"`;
+      const modal = document.getElementById('loveNoteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLoveModal() {
+      const modal = document.getElementById('loveNoteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 3D FLIPBOOK "VOUGUE" ANNIVERSARY MAGAZINE
+    // =========================================================================
+    function getMagazineSpreads() {
+      const img = (i) => getImageUrlAt(i);
+      const n = appState.name;
+      const yrs = appState.yearsTo;
+
+      return [
+        {
+          left: `
+            <div class="relative h-full rounded-xl overflow-hidden bg-neutral-900 text-white flex flex-col justify-between p-6">
+              <img src="${img(0)}" alt="Cover" class="absolute inset-0 w-full h-full object-cover opacity-80" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/45"></div>
+              <div class="relative z-10 text-center">
+                <h4 class="font-serif text-5xl sm:text-6xl tracking-[0.14em] font-bold text-white">VOUGUE</h4>
+                <p class="text-[10px] tracking-[0.35em] uppercase text-gold mt-1">Mangsir 27 Anniversary Edition</p>
+              </div>
+              <div class="relative z-10 flex items-end justify-between">
+                <div>
+                  <span class="px-2.5 py-0.5 bg-gold text-charcoal text-[10px] font-bold uppercase tracking-widest">Year ${yrs}</span>
+                  <p class="font-serif italic text-2xl mt-1 text-white">${n}</p>
+                </div>
+                <div class="bg-white/90 text-charcoal px-2 py-1 rounded-xs text-[8px] font-mono tracking-tighter">
+                  MANGSIR • 27
+                </div>
+              </div>
+            </div>
+          `,
+          right: `
+            <div class="h-full flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.28em] text-charcoal/50">Inside This Issue</p>
+                <h5 class="font-serif text-3xl font-bold text-charcoal mt-1">OUR CONTENTS</h5>
+                <ul class="mt-5 space-y-2.5 text-xs border-t border-charcoal/10 pt-4">
+                  <li class="flex justify-between"><span class="font-bold text-amberWarm">01</span><span>How We Started</span><span class="text-charcoal/40">03</span></li>
+                  <li class="flex justify-between"><span class="font-bold text-amberWarm">02</span><span>What Makes Us Us</span><span class="text-charcoal/40">05</span></li>
+                  <li class="flex justify-between"><span class="font-bold text-amberWarm">03</span><span>5 Reasons I Love You</span><span class="text-charcoal/40">07</span></li>
+                  <li class="flex justify-between"><span class="font-bold text-amberWarm">04</span><span>Favorite Mangsir Moments</span><span class="text-charcoal/40">09</span></li>
+                  <li class="flex justify-between"><span class="font-bold text-amberWarm">05</span><span>43 Memories Collage</span><span class="text-charcoal/40">11</span></li>
+                  <li class="flex justify-between"><span class="font-bold text-amberWarm">06</span><span>Anniversary Vows</span><span class="text-charcoal/40">13</span></li>
+                </ul>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-4">
+                <img src="${img(1)}" class="h-20 w-full object-cover rounded-lg" />
+                <img src="${img(2)}" class="h-20 w-full object-cover rounded-lg" />
+                <img src="${img(3)}" class="h-20 w-full object-cover rounded-lg" />
+              </div>
+            </div>
+          `
+        },
+        {
+          left: `
+            <div class="h-full flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.25em] text-amberWarm font-semibold">Chapter 01</span>
+                <h5 class="font-serif text-4xl font-bold leading-tight mt-2">HOW WE<br /><span class="italic font-normal">began</span></h5>
+                <p class="mt-4 text-xs sm:text-sm text-charcoal/75 leading-relaxed">
+                   Malai ajhai pani yaad xa tyo din, jaba maile tapai ko friend request accept gareko thiye. Tyas pachi dherai mitho guff ra bhetghat bhayo, ani maile tapai ko maya mahasus garna thale. Hamro sambandha gadha hudai gayo, ani harek din ka sana-tina jhagada ra manamutav le jhan ek-arka prati ko sambandha ra maya gahiro banayo.
+                </p>
+              </div>
+              <img src="images/a10.jpeg" class="w-full h-52 object-cover rounded-xl mt-4" />
+            </div>
+          `,
+          right: `
+            <div class="h-full flex flex-col justify-between">
+              <div class="grid grid-cols-2 gap-3">
+                <img src="images/10.jpeg" class="w-full h-64 object-cover rounded-xl" />
+                <img src="images/5.jpeg" class="w-full h-64 object-cover rounded-xl" />
+              </div>
+              <div class="bg-cream p-4 rounded-xl border border-charcoal/10 mt-4">
+                <p class="font-editorial italic text-lg text-charcoal">
+                  "The best part of every year has been getting to know you a little more each day."
+                </p>
+                <p class="text-[10px] uppercase tracking-widest text-charcoal/50 mt-2">— Mangsir 27 Chronicle</p>
+              </div>
+            </div>
+          `
+        },
+        {
+          left: `
+            <div class="h-full flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Chapter 02</p>
+                <h5 class="font-serif text-3xl font-bold mt-1">Rojal &amp; Dhiru</h5>
+                <div class="mt-4 space-y-3 text-xs text-charcoal/80">
+                  <div class="p-3 rounded-xl bg-white border border-charcoal/10">
+                    <strong class="text-charcoal">Late Talks:</strong> Turning quiet hours into our favorite memories.
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-charcoal/10">
+                    <strong class="text-charcoal">Shared Laughs:</strong> The inside jokes only we truly get.
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-charcoal/10">
+                    <strong class="text-charcoal">Steady Care:</strong> Always showing up for each other.
+                  </div>
+                </div>
+              </div>
+            </div>
+          `,
+          right: `
+            <div class="h-full flex items-center justify-center">
+              <div class="relative w-full h-full min-h-[340px] rounded-2xl overflow-hidden shadow-md">
+                <img src="${img(7)}" class="w-full h-full object-cover" />
+                <div class="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-md px-4 py-2.5 rounded-xl text-center">
+                  <p class="font-hand text-xl font-bold text-charcoal">Anniversary Year ${yrs} ✨</p>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          left: `
+            <div class="h-full flex flex-col justify-center">
+              <h5 class="font-serif text-3xl font-bold text-charcoal">Reasons why I love you.</h5>
+              <div class="mt-5 space-y-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                <p>To be honest, my love, I don't have a reason for loving you. I simply do. I fell in love with you when you had nothing, and I love you just the same today.</p>
+                <p>If I had loved you for a particular reason, my love might have lasted only as long as that reason did. But that's not how I love you. I don't love you for what you have, what you give me, or what you can do for me. I love you simply because you're you.</p>
+                <p>Even if the whole world changed and we had nothing, my heart would still choose you. You don't have to be perfect, and you don't have to prove anything to deserve my love.</p>
+                <p>You are, and always will be, the most beautiful gift life has ever given me. Loving you has become the most natural part of my life.</p>
+                <p>I love you endlessly, Dallu. ❤️</p>
+              </div>
+            </div>
+          `,
+          right: `
+            <div class="h-full flex flex-col items-center justify-center bg-cream rounded-2xl p-5 border border-charcoal/10">
+              <img src="${img(8)}" class="w-56 h-80 object-cover rounded-xl shadow-md" />
+              <p class="font-hand text-2xl text-charcoal mt-4">Mangsir 27 Forever 🥂</p>
+            </div>
+          `
+        },
+        {
+          left: `
+            <div class="h-full flex flex-col justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.25em] text-charcoal/50">Our Soundtrack</p>
+                <h5 class="font-serif text-3xl font-bold mt-1">OUR FAVOURITE <span class="italic text-amberWarm">Anniversary Track</span></h5>
+              </div>
+              <div class="relative mt-4 bg-charcoal text-white rounded-t-2xl rounded-b-3xl p-4 shadow-xl">
+                <div class="flex items-center gap-3.5">
+                  <img src="${img(0)}" class="w-16 h-16 rounded-full object-cover border-2 border-gold vinyl-spin" />
+                  <div>
+                    <p class="text-xs font-bold text-gold">Mangsir 27 Serenade</p>
+                    <p class="text-[11px] text-white/70">${n} &amp; Me • 43 Memories</p>
+                    <div class="mt-2 w-36 h-1 bg-white/20 rounded-full overflow-hidden">
+                      <div class="w-3/4 h-full bg-gold"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-charcoal/65 mt-6">Every song plays a little sweeter when it reminds me of us.</p>
+            </div>
+          `,
+          right: `
+            <div class="h-full grid grid-cols-2 gap-3">
+              <img src="${img(1)}" class="w-full h-40 object-cover rounded-xl" />
+              <img src="${img(2)}" class="w-full h-40 object-cover rounded-xl" />
+              <img src="${img(3)}" class="w-full h-40 object-cover rounded-xl" />
+              <img src="${img(20)}" class="w-full h-40 object-cover rounded-xl" />
+            </div>
+          `
+        },
+        {
+          left: `
+            <div class="h-full flex flex-col items-center justify-center text-center">
+              <h5 class="font-serif italic text-3xl font-bold text-charcoal mb-4">43 moments of us</h5>
+              <div class="grid grid-cols-3 gap-1.5 w-60">
+                <img src="${img(0)}" class="w-full h-16 object-cover rounded-tl-3xl rounded-tr-xl" />
+                <div class="flex items-center justify-center text-rose-500 text-xl"><i class="fa-solid fa-heart"></i></div>
+                <img src="${img(1)}" class="w-full h-16 object-cover rounded-tr-3xl rounded-tl-xl" />
+                <img src="${img(2)}" class="w-full h-16 object-cover rounded-l-2xl" />
+                <img src="${img(3)}" class="w-full h-16 object-cover rounded-md" />
+                <img src="${img(4)}" class="w-full h-16 object-cover rounded-r-2xl" />
+                <div></div>
+                <img src="${img(5)}" class="w-full h-16 object-cover rounded-b-3xl" />
+                <div></div>
+              </div>
+              <p class="text-[11px] text-charcoal/60 mt-4 max-w-xs">
+                43 photos captured along our journey, ${n}.
+              </p>
+            </div>
+          `,
+          right: `
+            <div class="h-full flex flex-col justify-between">
+              <img src="${img(40)}" class="w-full h-96 object-cover rounded-2xl" />
+              <p class="font-editorial italic text-lg text-charcoal/85 text-center mt-3">
+                "Here is to every chapter still waiting to be written."
+              </p>
+            </div>
+          `
+        },
+        {
+          left: `
+            <div class="h-full flex flex-col justify-between">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-amberWarm font-semibold">Dearest ${n},</p>
+                <p class="mt-4 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                  Happy Anniversary! Celebrating Mangsir 27 with you means everything to me. Thank you for every memory we share and for making life brighter every day.
+                </p>
+                <p class="mt-3 text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                  Here is to more laughter, more journeys, and more years side by side.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-charcoal/10">
+                <p class="text-[11px] text-charcoal/50">With all my love,</p>
+                <p class="font-hand text-3xl font-bold text-charcoal mt-1">Yours Forever ❤️</p>
+              </div>
+            </div>
+          `,
+          right: `
+            <div class="relative h-full min-h-[440px] rounded-2xl overflow-hidden bg-charcoal text-cream flex items-end p-4 text-center">
+              <img src="${img(9)}" alt="Our memory" class="absolute inset-0 w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="relative z-10 w-full rounded-2xl border border-white/30 bg-white/10 backdrop-blur-md shadow-2xl p-5">
+                <i class="fa-solid fa-heart text-gold text-2xl mb-2"></i>
+                <h5 class="font-serif text-3xl font-bold text-white">VOUGUE</h5>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-gold mt-1">Mangsir 27 Archive</p>
+                <p class="text-xs text-white/90 mt-3">
+                  Every anniversary adds another favorite page to our story.
+                </p>
+              </div>
+            </div>
+          `
+        }
+      ];
+    }
+
+    function renderMagazineSpread() {
+      const spreads = getMagazineSpreads();
+      const totalPages = spreads.length * 2;
+      const current = spreads[appState.magSpreadIndex];
+
+      const book = document.getElementById('magazineBook');
+      book.classList.remove('page-flip-anim');
+      void book.offsetWidth;
+      book.classList.add('page-flip-anim');
+
+      document.getElementById('magLeftPage').innerHTML = current.left;
+      document.getElementById('magRightPage').innerHTML = current.right;
+
+      const pStart = appState.magSpreadIndex * 2 + 1;
+      const pEnd = pStart + 1;
+      document.getElementById('magPageIndicator').textContent = `${pStart} - ${pEnd} / ${totalPages}`;
+    }
+
+    // =========================================================================
+    // MEMORY VAULT (AUTO-SCROLL)
+    // =========================================================================
+    const VAULT_SPEED = 45; // pixels per second: bigger = faster
+
+    function initVaultScroller() {
+      const scroller = document.getElementById('vaultScroller');
+      const track = document.getElementById('vaultTrack');
+      const cards = vaultMedia.map((item) =>
+        `<div class="vault-card"><img src="${item.url}" alt="${item.caption}" loading="lazy" draggable="false" /></div>`
+      ).join('');
+      track.innerHTML = cards + cards; // two copies make the loop seamless
+
+      let pos = 0, last = null, held = false, resumeAt = 0, dragX = null;
+
+      const step = (now) => {
+        const dt = last === null ? 0 : Math.min(now - last, 100) / 1000;
+        last = now;
+        const loop = track.scrollWidth / 2;
+        if (held || now < resumeAt) {
+          pos = scroller.scrollLeft; // follow the user's own scrolling
+        } else {
+          pos = (pos + VAULT_SPEED * dt) % loop;
+          scroller.scrollLeft = pos;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+
+      const hold = () => (held = true);
+      const release = () => {
+        held = false;
+        dragX = null;
+        resumeAt = performance.now() + 1500;
+      };
+
+      scroller.addEventListener('touchstart', hold, { passive: true });
+      scroller.addEventListener('touchend', release);
+      scroller.addEventListener('touchcancel', release);
+      scroller.addEventListener('wheel', () => (resumeAt = performance.now() + 1500), { passive: true });
+
+      // Mouse drag on computers
+      scroller.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        hold();
+        dragX = e.clientX;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (dragX === null) return;
+        scroller.scrollLeft -= e.clientX - dragX;
+        dragX = e.clientX;
+      });
+      window.addEventListener('mouseup', () => {
+        if (dragX !== null) release();
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIVE BRUSH REVEAL CANVAS
+    // =========================================================================
+    let brushCanvas, brushCtx, hiddenPortraitImg;
+
+    function initBrushRevealCanvas() {
+      brushCanvas = document.getElementById('revealBrushCanvas');
+      brushCtx = brushCanvas.getContext('2d');
+
+      hiddenPortraitImg = new Image();
+      hiddenPortraitImg.src = 'images/a6.jpeg';
+
+      const resizeCanvas = () => {
+        const rect = brushCanvas.parentElement.getBoundingClientRect();
+        brushCanvas.width = rect.width;
+        brushCanvas.height = rect.height;
+        brushCtx.clearRect(0, 0, brushCanvas.width, brushCanvas.height);
+      };
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const paintReveal = (clientX, clientY) => {
+        if (!hiddenPortraitImg.complete) return;
+        const rect = brushCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        brushCtx.save();
+        brushCtx.beginPath();
+        brushCtx.arc(x, y, 58, 0, Math.PI * 2);
+        brushCtx.clip();
+
+        const scale = Math.max(brushCanvas.width / hiddenPortraitImg.width, brushCanvas.height / hiddenPortraitImg.height);
+        const w = hiddenPortraitImg.width * scale;
+        const h = hiddenPortraitImg.height * scale;
+        const dx = (brushCanvas.width - w) / 2;
+        const dy = (brushCanvas.height - h) * 0.2; // keep faces visible
+
+        brushCtx.globalAlpha = 0.92;
+        brushCtx.drawImage(hiddenPortraitImg, dx, dy, w, h);
+        brushCtx.restore();
+      };
+
+      brushCanvas.addEventListener('mousemove', (e) => paintReveal(e.clientX, e.clientY));
+      brushCanvas.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) paintReveal(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      document.getElementById('resetBrushBtn').addEventListener('click', () => {
+        brushCtx.clearRect(0, 0, brushCanvas.width, brushCanvas.height);
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIVE ANNIVERSARY ENVELOPE
+    // =========================================================================
+    function initEnvelopeInteraction() {
+      const stage = document.getElementById('envelopeStage');
+      const hint = document.getElementById('envelopeHint');
+
+      document.getElementById('anniversaryEnvelope').addEventListener('click', () => {
+        stage.classList.add('is-opening');
+        setTimeout(() => {
+          stage.classList.add('is-open');
+          hint.style.display = 'none';
+        }, 800);
+      });
+
+      document.getElementById('toggleEnvelopeBtn').addEventListener('click', () => {
+        stage.classList.remove('is-open', 'is-opening');
+        hint.style.display = '';
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIVE IPHONE CHAT SIMULATION
+    // =========================================================================
+    function initChatSimulation() {
+      const container = document.getElementById('chatMessagesContainer');
+      const form = document.getElementById('chatForm');
+      const input = document.getElementById('chatInput');
+
+      const botReplies = {
+        'Happy anniversary!! 🥂': "Happy anniversary to us!! Here is to Mangsir 27 and every year ahead 🥰✨",
+        'Open the envelope 💌': "Every word in that envelope came straight from the heart ❤️💌",
+        'I love you ❤️': "I love you so much! Always & forever 🫶❤️"
+      };
+
+      const appendMessage = (text, isSender = true) => {
+        const row = document.createElement('div');
+        row.className = `flex ${isSender ? 'justify-end' : 'justify-start'} items-end gap-2`;
+        row.innerHTML = `
+          <div class="max-w-[80%] rounded-2xl ${
+            isSender
+              ? 'rounded-br-sm bg-gradient-to-tr from-amberWarm to-gold text-charcoal font-medium'
+              : 'rounded-bl-sm bg-white/12 text-white/95'
+          } px-3.5 py-2.5 leading-relaxed shadow-sm">
+            ${text}
+          </div>
+        `;
+        container.appendChild(row);
+        container.scrollTop = container.scrollHeight;
+      };
+
+      const sendUserMessage = (msg) => {
+        const trimmed = msg.trim();
+        if (!trimmed) return;
+        appendMessage(trimmed, true);
+
+        const typingRow = document.createElement('div');
+        typingRow.className = 'flex justify-start items-center gap-1.5 text-white/50 text-[11px] px-2';
+        typingRow.innerHTML = `<span class="animate-pulse">● ● ●</span>`;
+        container.appendChild(typingRow);
+        container.scrollTop = container.scrollHeight;
+
+        setTimeout(() => {
+          typingRow.remove();
+          const reply =
+            botReplies[trimmed] ||
+            `Happy Mangsir 27!! Celebrating this anniversary with you is my favorite gift 💖✨`;
+          appendMessage(reply, false);
+        }, 750);
+      };
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendUserMessage(input.value);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.quick-reply-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sendUserMessage(btn.getAttribute('data-reply'));
+        });
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZE THE ORIGINAL ANNIVERSARY DESIGN
+    // Your 43 photos load automatically from the "images" folder.
+    // Add your music as "hi.mp3" beside this HTML file.
+    // =========================================================================
+    function initializeAnniversaryDisplay() {
+      document.querySelectorAll('.target-name').forEach((el) => {
+        el.textContent = appState.name;
+      });
+      document.querySelectorAll('.target-year-next').forEach((el) => {
+        el.textContent = appState.yearsTo;
+      });
+
+      document.getElementById('milestoneNumber').textContent =
+        appState.hasCelebrated ? appState.yearsTo : appState.yearsFrom;
+      document.getElementById('hintYearLabel').textContent = appState.yearsFrom;
+
+      const primaryImg = getImageUrlAt(0);
+      const secondaryImg = getImageUrlAt(1);
+      document.getElementById('chatAvatarImg').src = primaryImg;
+      document.getElementById('songCoverImg').src = secondaryImg;
+
+      renderRibbonGallery();
+      renderPolaroidBoard();
+      renderMagazineSpread();
+      initVaultScroller();
+    }
+
+    // =========================================================================
+    // INITIALIZE ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      startLiveCountdown();
+      initializeAnniversaryDisplay();
+      initBrushRevealCanvas();
+      initEnvelopeInteraction();
+      initChatSimulation();
+
+      ['play', 'pause'].forEach((type) =>
+        document.getElementById('customAudioPlayer').addEventListener(type, syncMusicUI));
+
+      document.getElementById('openCurtainsBtn').addEventListener('click', openCurtains);
+      document.getElementById('yearDisplayWrapper').addEventListener('click', triggerMilestoneShatter);
+      document.getElementById('musicToggleBtn').addEventListener('click', toggleCelebrationAudio);
+
+      document.getElementById('closeLoveModalBtn').addEventListener('click', closeLoveModal);
+      document.getElementById('loveNoteModal').addEventListener('click', (e) => {
+        if (e.target.id === 'loveNoteModal') closeLoveModal();
+      });
+
+      // Magazine controls
+      const totalSpreads = getMagazineSpreads().length;
+      document.getElementById('magPrevBtn').addEventListener('click', () => {
+        appState.magSpreadIndex = (appState.magSpreadIndex - 1 + totalSpreads) % totalSpreads;
+        renderMagazineSpread();
+      });
+      document.getElementById('magNextBtn').addEventListener('click', () => {
+        appState.magSpreadIndex = (appState.magSpreadIndex + 1) % totalSpreads;
+        renderMagazineSpread();
+      });
+      document.getElementById('magAutoPlayBtn').addEventListener('click', () => {
+        const label = document.getElementById('magAutoLabel');
+        const icon = document.getElementById('magAutoIcon');
+        if (appState.magAutoTimer) {
+          clearInterval(appState.magAutoTimer);
+          appState.magAutoTimer = null;
+          label.textContent = 'Auto Flip';
+          icon.className = 'fa-solid fa-play mr-1.5';
+        } else {
+          appState.magAutoTimer = setInterval(() => {
+            appState.magSpreadIndex = (appState.magSpreadIndex + 1) % totalSpreads;
+            renderMagazineSpread();
+          }, 2600);
+          label.textContent = 'Pause';
+          icon.className = 'fa-solid fa-pause mr-1.5';
+        }
+      });
+
+      // Share button
+      document.getElementById('magShareBtn').addEventListener('click', () => {
+        const tempInput = document.createElement('input');
+        tempInput.value = window.location.href;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        const toast = document.getElementById('shareToast');
+        toast.style.opacity = '1';
+        setTimeout(() => (toast.style.opacity = '0'), 2800);
+      });
+
+    });
+  </script>
+</body>
+</html>
